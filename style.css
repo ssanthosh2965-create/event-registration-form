@@ -1,0 +1,288 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #1b1f3b;
+  --paper: #f3f4f8;
+  --white: #ffffff;
+  --accent: #3b2fa0;
+  --muted: #42485f;
+  --error: #a4161a;
+  --error-bg: #fdeaea;
+  --ok: #14532d;
+  --ok-bg: #dcefe5;
+  --border: #6b7280;
+  --focus: #1a56db;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-wrap: break-word;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header and footer */
+.site-header {
+  padding: 2.25rem 0;
+  color: var(--white);
+  background: var(--ink);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.25;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+}
+
+.site-footer {
+  margin-top: 2rem;
+  padding: 1.25rem 0;
+  color: var(--white);
+  background: var(--ink);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+main {
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+}
+
+/* Form */
+form,
+.confirmation {
+  padding: 1.5rem 1.25rem;
+  background: var(--white);
+  border: 1px solid #c9ceda;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(27, 31, 59, 0.08);
+}
+
+.note {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.field {
+  margin-bottom: 1.5rem;
+}
+
+label,
+legend {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.req {
+  color: var(--error);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+}
+
+.choice label {
+  margin: 0;
+  font-weight: 400;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+}
+
+.hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Section groups */
+.group {
+  margin-bottom: 1.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid #d5d9e4;
+}
+
+.group-last {
+  border-bottom: 0;
+  margin-bottom: 1rem;
+}
+
+.group-title {
+  margin: 0 0 1.25rem;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  color: var(--accent);
+}
+
+/* Visible keyboard focus */
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+h2:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Errors: red border + warning icon + text (not colour alone) */
+input.invalid,
+select.invalid {
+  border-color: var(--error);
+  border-width: 3px;
+}
+
+.error {
+  margin: 0.4rem 0 0;
+  padding: 0.35rem 0.6rem;
+  font-weight: 600;
+  color: var(--error);
+  background: var(--error-bg);
+  border-left: 4px solid var(--error);
+  border-radius: 4px;
+}
+
+.summary {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.summary-error {
+  color: var(--error);
+  background: var(--error-bg);
+  border: 2px solid var(--error);
+}
+
+/* Button */
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--white);
+  background: var(--accent);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #2b2278;
+}
+
+/* Confirmation */
+.confirmation h2 {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.35rem;
+  color: var(--ok);
+  background: var(--ok-bg);
+  border-left: 4px solid var(--ok);
+  border-radius: 4px;
+}
+
+.confirmation dl {
+  margin: 0 0 1.25rem;
+}
+
+.confirmation dt {
+  font-weight: 600;
+}
+
+.confirmation dd {
+  margin: 0 0 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .btn {
+    display: inline-block;
+    width: auto;
+    min-width: 12rem;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .site-header h1 {
+    font-size: 2rem;
+  }
+
+  form,
+  .confirmation {
+    padding: 2.5rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+  }
+}
