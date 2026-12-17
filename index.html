@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tech Fest 2026 Registration</title>
+  <meta name="description" content="Accessible event registration form with JavaScript validation.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Tech Fest 2026 Registration</h1>
+      <p class="subtitle">Register for a free college workshop.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="error-summary" class="summary summary-error" role="alert" hidden></div>
+
+    <form id="reg-form" novalidate>
+      <p class="note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+
+      <section class="group" aria-labelledby="personal-title">
+        <h2 id="personal-title" class="group-title">Your details</h2>
+
+        <div class="grid">
+          <div class="field">
+            <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-required="true" aria-describedby="name-error">
+            <p id="name-error" class="error" hidden><span aria-hidden="true">&#9888;</span> <span class="msg"></span></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="email-error">
+            <p id="email-error" class="error" hidden><span aria-hidden="true">&#9888;</span> <span class="msg"></span></p>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone number <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" required aria-required="true" aria-describedby="phone-hint phone-error">
+            <p id="phone-hint" class="hint">10 digits, numbers only.</p>
+            <p id="phone-error" class="error" hidden><span aria-hidden="true">&#9888;</span> <span class="msg"></span></p>
+          </div>
+
+          <div class="field">
+            <label for="year">Year of study <span class="req" aria-hidden="true">*</span></label>
+            <select id="year" name="year" required aria-required="true" aria-describedby="year-error">
+              <option value="">Select your year</option>
+              <option value="1st year">1st year</option>
+              <option value="2nd year">2nd year</option>
+              <option value="3rd year">3rd year</option>
+              <option value="4th year">4th year</option>
+            </select>
+            <p id="year-error" class="error" hidden><span aria-hidden="true">&#9888;</span> <span class="msg"></span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="workshop-title">
+        <h2 id="workshop-title" class="group-title">Choose your workshop</h2>
+
+        <div class="field">
+          <fieldset id="workshop" aria-describedby="workshop-error">
+            <legend>Workshop <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choice">
+              <input type="radio" id="ws-python" name="workshop" value="Python Basics" required>
+              <label for="ws-python">Python Basics</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="ws-web" name="workshop" value="Web Design">
+              <label for="ws-web">Web Design</label>
+            </div>
+            <div class="choice">
+              <input type="radio" id="ws-cyber" name="workshop" value="Cyber Security Basics">
+              <label for="ws-cyber">Cyber Security Basics</label>
+            </div>
+          </fieldset>
+          <p id="workshop-error" class="error" hidden><span aria-hidden="true">&#9888;</span> <span class="msg"></span></p>
+        </div>
+      </section>
+
+      <section class="group group-last" aria-labelledby="terms-title">
+        <h2 id="terms-title" class="group-title">Terms</h2>
+
+        <div class="field">
+          <div class="choice">
+            <input type="checkbox" id="terms" name="terms" required aria-required="true" aria-describedby="terms-error">
+            <label for="terms">I agree to the event terms and conditions <span class="req" aria-hidden="true">*</span></label>
+          </div>
+          <p id="terms-error" class="error" hidden><span aria-hidden="true">&#9888;</span> <span class="msg"></span></p>
+        </div>
+      </section>
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+
+    <section id="confirmation" class="confirmation" aria-labelledby="confirm-title" hidden>
+      <h2 id="confirm-title" tabindex="-1"><span aria-hidden="true">&#10004;</span> Registration successful</h2>
+      <p>Thank you! Here is your registration summary:</p>
+      <dl id="summary-list"></dl>
+      <button type="button" id="again" class="btn">Register another person</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; 2026 Santhosh</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
